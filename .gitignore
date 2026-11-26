@@ -1,4 +1,5 @@
 .env
+/PROJECT_ACCOUNTS.txt
 node_modules/
 dist/
 target/
