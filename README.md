@@ -294,4 +294,4 @@ Runtime migrations are maintained in each backend service’s `src/main/resource
 
 ## Implementation scope
 
-PayPal Checkout and Gmail OAuth are external integrations that require local configuration. Carrier events are simulated. AI responses are advisory and depend on the configured provider. The public repository excludes local credentials, OAuth tokens, private runtime files, generated build outputs, and dependency directories; `.env.example` provides configuration placeholders.
+PayPal Checkout and Gmail OAuth are external integrations that require local configuration. The public repository excludes local credentials, OAuth tokens, private runtime files, generated build outputs, and dependency directories; `.env.example` provides configuration placeholders.
