@@ -1,249 +1,297 @@
-# NOVARA · Commerce + Order Management
+<div align="center">
 
-A fictional electronics retailer with two separate React applications and a shared Java 21 / Spring Boot REST API backed by MySQL 8.4. Browse and buy in the storefront, then fulfill the same database-backed order in the internal OMS.
+# NOVARA
 
-The supplied `insp/inspiration.png` informs both interfaces: navy header, a pale gray workspace, white panels, compact typography, teal data and restrained lavender accents. All application source is Java or JavaScript; no TypeScript.
+### Commerce, operations, and intelligence in one platform
 
-## Application screenshots
+A customer storefront and an administration workspace, connected by five Java microservices.
 
-Captured from the actual running applications backed by Spring Boot and MySQL, using fictional demo accounts and order data.
+![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F?style=flat-square)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1?style=flat-square)
+![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
+![PayPal Checkout](https://img.shields.io/badge/PayPal-Checkout-003087?style=flat-square)
 
-### Customer storefront
+[Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Run locally](#run-locally) · [Project report](02-Documentation/NOVARA%20PROJECT%20REPORT.docx) · [Presentation](04-Presentation/Novara_Presentation.pptx)
 
-![NOVARA storefront with product search, category navigation and featured electronics](docs/screenshots/storefront-desktop.jpg)
+</div>
 
-### Internal OMS
+![NOVARA storefront](02-Documentation/screenshots/github/storefront.png)
 
-![NOVARA OMS with database-derived revenue, order activity, best sellers and inventory alerts](docs/screenshots/admin-desktop.png)
+NOVARA follows the commerce lifecycle from product discovery and checkout to inventory, fulfilment, returns, customer care, and business reporting. Its two React applications share an API gateway while the backend services retain clear domain and database ownership.
 
-[View the screenshot gallery](docs/SCREENSHOTS.md) for checkout, order management, inventory and mobile layouts.
+Built by **Youssef Jebbour** as a Software Engineering academic project at **China University of Petroleum (East China)**.
 
-## Architecture
+## Screenshots
 
-Two independent React applications share one modular Spring Boot API and one MySQL database. In Docker, each frontend is served by its own Nginx container; `/api` and `/media` requests are proxied to the backend.
+These captures come from the running application. Dashboard figures and customer records are demonstration data.
 
-```mermaid
-flowchart TB
-  Customer[Customer browser] --> Store
-  Team[Admin / manager / staff browser] --> OMS
+### Administration workspace
 
-  subgraph Compose[Docker Compose]
-    Store["Storefront · React + Nginx<br/>localhost:5174"]
-    OMS["OMS · React + Nginx<br/>localhost:5175"]
+Orders, inventory, payments, fulfilment, and reporting in one operational view.
 
-    subgraph Backend["Spring Boot · Java 21 · localhost:8081"]
-      Security[JWT authentication + role authorization]
-      API[REST controllers + validated DTOs]
-      Services[Catalog / orders / inventory / payments / shipments]
-      Data[Spring Data JPA + SQL analytics]
-      Media[Catalog images + image upload service]
-      Security --> API
-      API --> Services
-      Services --> Data
-      API --> Media
-    end
+![Administration dashboard](02-Documentation/screenshots/github/administration.png)
 
-    Store -->|REST /api| Security
-    OMS -->|REST /api| Security
-    Store -->|Images /media| Media
-    OMS -->|Images /media| Media
-    Data -->|Transactions + stock locks| DB[(MySQL 8.4)]
-    Flyway[Flyway schema migrations] --> DB
-    DB --- DBVolume[(Persistent mysql-data volume)]
-    Media --- Uploads[(Persistent uploads volume)]
-  end
+### AI customer support
 
-  classDef client fill:#eeedfa,stroke:#8580b6,color:#11133f;
-  classDef service fill:#f5f6f8,stroke:#626779,color:#23263b;
-  classDef storage fill:#e6f5f2,stroke:#147d78,color:#155e59;
-  class Store,OMS client;
-  class Security,API,Services,Data,Media,Flyway service;
-  class DB,DBVolume,Uploads storage;
-```
+The floating **Ask NOVARA** bubble is accessible across storefront pages. It answers catalog questions using product names and prices, and provides authenticated customers with context about their own orders and returns.
 
-Checkout, payment simulation, stock movements and order history commit transactionally. The OMS reads the same records customers see in their account. Payments and carrier actions are simulated; no external payment processor or shipping provider is connected.
+![Floating AI customer support listing catalog products](02-Documentation/screenshots/github/ai-support.png)
 
-See the [system architecture](docs/SYSTEM_ARCHITECTURE.md), [database ER diagram](docs/DATABASE_DESIGN.md) and [business workflows](docs/BUSINESS_WORKFLOWS.md) for implementation details.
+### AI business analyst
 
-## Local applications
+Administrators can ask questions about store activity, choose a reporting period, and revisit private saved conversations. Replies support readable Markdown and tables.
 
-| Application  | URL                                   |
-| ------------ | ------------------------------------- |
-| Storefront   | http://localhost:5174                 |
-| OMS          | http://localhost:5175                 |
-| REST API     | http://localhost:8081/api             |
-| Swagger UI   | http://localhost:8081/swagger-ui.html |
-| OpenAPI JSON | http://localhost:8081/v3/api-docs     |
-| Health       | http://localhost:8081/actuator/health |
-| MySQL        | `127.0.0.1:3307`, database `novara`   |
+![AI analyst reporting commerce metrics in a table](02-Documentation/screenshots/github/ai-analyst.png)
 
-Ports intentionally avoid the other applications already running on 8080 and 5173.
+### PayPal Checkout
 
-## Demo accounts
+NOVARA creates an order using the server-calculated total, then hands the customer over to PayPal for approval. The backend captures and verifies payment before recording it as paid.
 
-When `DEMO_SEED=true`, the first startup on an empty database creates these accounts. Their password is the configured `DEMO_PASSWORD`; the supplied local environment uses **`NovaraDemo!2026`**.
+<table>
+  <tr>
+    <td width="50%"><strong>NOVARA checkout</strong></td>
+    <td width="50%"><strong>PayPal approval handoff</strong></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="02-Documentation/screenshots/github/paypal-checkout.png" alt="NOVARA checkout showing PayPal and the server-calculated order total" width="100%"></td>
+    <td valign="top"><img src="02-Documentation/screenshots/github/paypal-approval.png" alt="Actual PayPal Sandbox sign-in page reached from NOVARA checkout" width="100%"></td>
+  </tr>
+</table>
 
-| Role     | Email                  | Sign in at |
-| -------- | ---------------------- | ---------- |
-| Admin    | `admin@novara.demo`    | OMS        |
-| Manager  | `manager@novara.demo`  | OMS        |
-| Staff    | `staff@novara.demo`    | OMS        |
-| Customer | `customer@novara.demo` | Storefront |
+The integration uses the official **PayPal Orders API** in Sandbox. The screenshots show checkout and the approval handoff; they are not evidence of a completed buyer payment. Creation, redirect, cancellation, ownership, and duplicate handling are verified; buyer-approved capture, a provider-declined payment, and a provider refund still require buyer-side verification. See the [verification record](01-Source-Code/Novara/docs/PAYPAL_VERIFICATION.md).
 
-The seed includes 12 electronics products, six categories, eight fictional customers, 30 orders spread across 30 days, payments, shipments, order activity, and inventory movements. Browser tests create additional clearly named demo records. Seed data is not reinserted when the database already contains users.
+<details>
+<summary>View the cancellation return screen</summary>
 
-## Start and stop
+![Returning from PayPal without completing payment](02-Documentation/screenshots/github/paypal-return.png)
 
-Run commands from `D:\E-commerce\OMS` in PowerShell.
+The customer can resume checkout, check payment status, or cancel the unpaid order. The temporary order used for these screenshots was cancelled afterwards.
 
-### Full Docker system
-
-Docker Desktop is the only runtime prerequisite for this mode. The backend and frontends build inside their containers.
-
-```powershell
-# If native development servers are running, stop them first:
-.\scripts\stop-dev.ps1
-
-docker compose up -d --build --wait
-docker compose ps
-docker compose logs -f backend
-
-# Stop all services, keep data and uploaded images:
-docker compose stop
-
-# Start them again without rebuilding:
-docker compose start
-
-# Remove containers/network, keep named volumes:
-docker compose down
-```
-
-Do not add `-v` to `docker compose down` unless you intend to delete the databases and uploaded images. MySQL and uploads use separate persistent named volumes. Only loopback interfaces are exposed.
-
-### Native development + Docker MySQL
-
-Prerequisites: Java 21, Maven 3.9+, Node 24 LTS, npm, Git, and Docker Desktop. The scripts locate Java 21 under common Windows install directories; this machine has it at `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot`. The default `java` on PATH is Java 17, so use the scripts or set `JAVA_HOME` explicitly.
-
-```powershell
-# Stop the containerized API/frontends if switching from full Docker:
-docker compose stop backend storefront admin
-
-# Install locked npm dependencies, build backend, start MySQL and all three apps:
-.\scripts\start-dev.ps1
-
-# Start existing builds without reinstalling/rebuilding:
-.\scripts\start-dev.ps1 -SkipBuild
-
-# Stop only the three native app processes managed by this project:
-.\scripts\stop-dev.ps1
-
-# Optionally stop MySQL as well:
-docker compose stop db
-```
-
-Development logs and process IDs live in `.runtime/`. The start script stops its backend before rebuilding because Windows keeps the running JAR open. Do not run `mvn package` against a running copy of the target JAR.
-
-Manual terminals, if preferred:
-
-```powershell
-# Terminal 1, project root:
-docker compose up -d db
-. .\scripts\env.ps1
-cd backend
-mvn -s maven-settings.xml -gs maven-settings.xml spring-boot:run
-
-# Terminal 2, project root:
-npm run dev:storefront
-
-# Terminal 3, project root:
-npm run dev:admin
-```
-
-The project-local Maven settings use HTTPS Maven Central. They avoid a nonresponsive global HTTP mirror on this machine and do not modify global Maven configuration.
-
-## Environment
-
-A local ignored `.env` has been created with random database and JWT secrets. On a fresh checkout:
-
-```powershell
-Copy-Item .env.example .env
-# Replace MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD and JWT_SECRET in .env.
-# JWT_SECRET must contain at least 64 characters.
-```
-
-`DEMO_SEED=true` requires a `DEMO_PASSWORD` of at least 10 characters. Set `DEMO_SEED=false` outside a demonstration environment. Database credentials cannot be changed merely by editing `.env` after the MySQL volume has initialized; update the database account deliberately as well.
-
-Native defaults: MySQL `localhost:3307`, API `8081`. Docker backend uses `db:3306`. Vite and Nginx proxy `/api` and `/media` to Spring, so the frontends share neither memory nor business state. For a separately hosted frontend, set `VITE_API_URL` at build time and configure `CORS_ORIGINS` on the backend.
+</details>
 
 ## Features
 
-- Storefront catalog, category and price filters, sorting, search, pagination, product galleries and stock indicators.
-- Persistent shopping bag containing only IDs and quantities; live prices and stock always come from the API.
-- Registration, BCrypt passwords, signed JWT access tokens, rotating refresh tokens, database session revocation, logout, profile and shipping history.
-- Transactional checkout with server totals, sorted pessimistic stock locks, idempotency, simulated card success/decline and cash on delivery.
-- Customer order history, tracking, payment retry and eligible cancellation.
-- OMS order filtering by customer/order/date/status/payment, sorting, pagination, details and validated fulfillment actions.
-- Product/category management, image uploads, deactivation, inventory adjustments and movement history.
-- Customers, payment history, shipment creation and progression, database-derived sales analytics, admin-only team access management.
-- OpenAPI, Flyway migration, database constraints, DTO validation, consistent error responses and backend-enforced roles.
+| Customer storefront | Administration workspace |
+|---|---|
+| Catalog search, categories, filters, sorting, and product details | Product, category, media, inventory, and stock-movement management |
+| Shopping bag, quantity changes, coupons, and PayPal Checkout | Order lifecycle, payment records, shipments, returns, and refunds |
+| Accounts, address history, owned orders, and tracking | Customers, staff roles, access controls, and audit logs |
+| PDF receipts, return requests, and refund history | Suppliers, purchase orders, receiving, and replenishment |
+| Saved bags, support tickets, and loyalty rewards | Cart recovery, ticket replies, internal notes, loyalty, and promotions |
+| Floating AI support and product recommendations | Business analytics, notification delivery state, and AI tools |
 
-## Important business rules
+### Five AI experiences
 
-Prices use `BigDecimal` / `DECIMAL(12,2)`. The server ignores no client totals: unknown checkout fields, including supplied prices/totals, are rejected. Shipping is $9.95 below $100, otherwise free. This demo has no additional tax.
+| Experience | Purpose |
+|---|---|
+| Business analyst | Questions about revenue, orders, product performance, and inventory |
+| Customer support | Catalog discovery and help with the signed-in customer's orders and returns |
+| Recommendations | Product suggestions informed by needs, catalog, and purchase context |
+| Demand forecasting | Historical-demand and stock context for replenishment suggestions |
+| Marketing drafts | Catalog-grounded content with editable, saved drafts |
 
-Successful card orders and COD orders deduct available stock immediately. Declined card orders are saved with `FAILED` payment and do not reserve inventory. A successful retry must acquire stock again. Cancellation restores allocated stock exactly once; paid orders get a simulated refund. COD is marked paid only on delivery.
+The AI Assistant service gathers authorized context through service APIs, calls **Groq**, and stores conversation history in its own schema. Generated analysis and drafts require human review; publishing remains manual.
 
-Fulfillment follows `PENDING → CONFIRMED → PROCESSING → SHIPPED → DELIVERED`. A processing order needs a shipment before dispatch. Customers can cancel pending/confirmed orders; managers/admins can also cancel processing orders. Shipped, delivered, and cancelled orders cannot be advanced arbitrarily.
+### Four interface languages
 
-## Test and build
+Both applications support **English** by default, **Arabic** with right-to-left layout, **Simplified Chinese**, and **French**. Language selection persists locally. Localization covers interface text; stored product descriptions, existing messages, and currency are not automatically translated or converted.
 
-```powershell
-# Uses the real MySQL novara_test database, never the storefront database:
-.\scripts\test-backend.ps1
+### Event-based email notifications
 
-# Build both JavaScript applications:
-npm run build
+The Order service queues eligible purchase/payment, shipment/delivery, return, support-ticket, and abandoned-cart events in a persisted notification outbox. Dispatch uses **Gmail OAuth**, customer preferences, and recipient eligibility rules. Administrators can review delivery state and retry failed events.
 
-# With API and both frontends running; uses installed Google Chrome:
-npm run test:e2e
+Email sending requires your own OAuth configuration. Reserved demo/test domains are excluded from delivery. Abandoned-cart reminders follow the configured inactivity threshold rather than sending immediately.
 
-# Inspect retained traces/report after failure:
-npx playwright show-report
+## Architecture
+
+```mermaid
+flowchart TB
+    Shop[Customer storefront<br/>React + Nginx] --> Gateway[API Gateway]
+    Admin[Administration workspace<br/>React + Nginx] --> Gateway
+    Gateway --> User[User service]
+    Gateway --> Product[Product service<br/>2 replicas]
+    Gateway --> Order[Order service]
+    Gateway --> Analytics[Analytics service]
+    Gateway --> AI[AI Assistant service]
+    User --> UDB[(novara_user)]
+    Product --> PDB[(novara_product)]
+    Order --> ODB[(novara_order)]
+    AI --> ADB[(novara_assistant)]
+    Order -->|Authenticated APIs| User
+    Order -->|Quote and reserve stock| Product
+    Analytics -->|Compose reports via APIs| User
+    Analytics -->|Compose reports via APIs| Product
+    Analytics -->|Compose reports via APIs| Order
+    AI -->|Authorized context| Analytics
+    AI -->|Catalog context| Product
+    AI -->|Owned-order context| Order
+    Order --> PayPal[PayPal Orders and Payments APIs]
+    Order --> Gmail[Gmail OAuth]
+    AI --> Groq[Groq API]
+    Product --> Redis[(Redis category cache)]
+    Nacos[Nacos discovery and configuration] -.-> Gateway
+    Nacos -.-> User
+    Nacos -.-> Product
+    Nacos -.-> Order
+    Nacos -.-> Analytics
+    Nacos -.-> AI
 ```
 
-The MySQL init script creates `novara_test` and grants the development user access on first initialization. If using an existing external MySQL environment, create a dedicated test database and set `TEST_DB_URL`. Do not point tests at a production database. Backend integration tests add isolated records with random identifiers and can be rerun without clearing the database.
+There are **five business microservices plus a gateway**. The two Product instances are replicas of one logical service. The Common module is a shared library. Four service-owned MySQL schemas store durable data; Analytics is stateless and composes reports through APIs instead of cross-schema joins.
 
-See [docs/TESTING.md](docs/TESTING.md) for verified results and scope.
+| Service | Owns |
+|---|---|
+| User | Accounts, roles, authentication, and refresh sessions |
+| Product | Catalog, inventory, reservations, suppliers, and stock receipts |
+| Order | Checkout, PayPal, fulfilment, returns, notifications, support, and loyalty |
+| Analytics | Report composition through domain APIs |
+| AI Assistant | Conversations, model context, feature settings, and drafts |
 
-## Structure
+### Checkout and consistency
+
+```mermaid
+sequenceDiagram
+    actor Customer
+    participant Store as Storefront
+    participant Order as Order service
+    participant Stock as Product service
+    participant PayPal
+    Customer->>Store: Review bag and checkout
+    Store->>Order: Checkout with idempotency key
+    Order->>Stock: Quote prices and reserve inventory
+    Order->>PayPal: Create order with authoritative USD total
+    PayPal-->>Order: Provider order and approval URL
+    Order-->>Store: Checkout response
+    Store->>PayPal: Redirect buyer for approval
+    PayPal-->>Store: Return after approval or cancellation
+    Store->>Order: Request capture / synchronization
+    Order->>PayPal: Capture and verify provider response
+    PayPal-->>Order: Capture status, amount, and currency
+    Order-->>Store: PAID only after verified COMPLETED capture
+```
+
+Persisted operation records, request hashes, idempotency keys, database locking, reservation compensation, and scheduled recovery handle retries and interrupted work. A cancelled unpaid order restores reserved stock once. Captured cancellations and eligible returns coordinate provider refund state before completing their workflows.
+
+### Security and resilience
+
+- BCrypt password hashing, JWT access, live session/role validation, and rotating hashed refresh sessions.
+- Customer ownership checks and role-controlled administrative operations.
+- Separate internal service tokens and gateway blocking of internal routes.
+- Validated, re-encoded image uploads and server-side provider credentials.
+- Redis category caching, Spring Cloud LoadBalancer, and Sentinel protection for selected reads.
+
+## Technology
+
+| Layer | Technologies |
+|---|---|
+| Interfaces | React 19, React Router, Vite, Axios, Lucide, local translation dictionaries |
+| Backend | Java 21, Spring Boot 3.5, Spring Cloud, OpenFeign, Spring Cloud Alibaba |
+| Coordination | Nacos discovery/configuration, LoadBalancer, Sentinel |
+| Persistence | MySQL 8.4, Flyway migrations, Redis 7.4 |
+| Integrations | PayPal Checkout, Gmail OAuth, Groq |
+| Packaging | Docker Compose, multistage Maven/Node builds, Nginx |
+
+## Run locally
+
+### Prerequisites
+
+- Docker Desktop with Linux containers and Docker Compose v2.
+- **PowerShell 7** for the environment-generation script.
+- Git. Docker builds provide Java, Maven, and Node inside containers.
+
+### 1. Clone and enter the application directory
+
+```powershell
+git clone https://github.com/youssefjebbour/Novara.git
+Set-Location .\Novara\01-Source-Code\Novara
+```
+
+### 2. Generate local configuration
+
+```powershell
+pwsh -NoProfile -File .\scripts\init-env.ps1
+```
+
+This creates an ignored `.env` with generated database passwords, JWT/internal secrets, a local demo password, and default ports. Review `.env.example` for optional integration settings. Keep `.env` private.
+
+### 3. Configure the integrations you want to use
+
+Add your own values to the application’s `.env`:
+
+| Integration | Configuration |
+|---|---|
+| AI | `GROQ_API_KEY`; optionally `GROQ_MODEL` and `GROQ_BASE_URL` |
+| PayPal Sandbox | `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_STOREFRONT_URL=http://localhost:15174` |
+| Gmail | `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`; enable `MAIL_DELIVERY_ENABLED` and configure delivery settings |
+
+PayPal requires a merchant Sandbox app and a separate buyer Sandbox account for approval. Credentials stay in the Order service environment. Email defaults to disabled; consult the [operations guide](01-Source-Code/Novara/docs/OPERATIONS.md) before enabling delivery. Unconfigured integrations do not provide their external functionality.
+
+### 4. Build and start
+
+```powershell
+docker compose -p novara-ms -f compose.yml up -d --build --wait --wait-timeout 300
+```
+
+The first build downloads dependencies and images. Flyway applies the service migrations during startup. Compose starts **12 persistent containers** plus a one-time Nacos initializer.
+
+| Application | Default local address |
+|---|---|
+| Storefront | http://localhost:15174 |
+| Administration | http://localhost:15175 |
+| Gateway | http://localhost:18080 |
+| Nacos | http://localhost:18848/nacos |
+
+Ports can be changed in `.env`. Keep the PayPal storefront return URL aligned with the storefront port.
+
+### Demo accounts
+
+With `DEMO_SEED=true`, the User service seeds local demonstration accounts:
+
+| Role | Email | Password |
+|---|---|---|
+| Administrator | `admin@novara.demo` | The generated `DEMO_PASSWORD` in your local `.env` |
+| Customer | `customer@novara.demo` | The same local `DEMO_PASSWORD` |
+
+The catalog is seeded by Product service. Screenshots include pre-existing demonstration orders; a fresh database will not contain the same transaction history. The legacy `seed-demo.py` script creates CARD/COD orders and is not compatible with new PayPal checkout. Use the storefront and Sandbox buyer flow for new orders.
+
+### Useful commands
+
+Run these from `01-Source-Code/Novara`:
+
+```powershell
+# Container state
+docker compose -p novara-ms -f compose.yml ps
+
+# Order-service logs
+docker compose -p novara-ms -f compose.yml logs --tail 100 order
+
+# Stop the platform while retaining persistent volumes
+docker compose -p novara-ms -f compose.yml down
+```
+
+## Repository contents
 
 ```text
-OMS/
-├── insp/                     original design reference
-├── backend/
-│   ├── src/main/java/com/novara/
-│   │   ├── api/              controllers, request/response DTOs, errors
-│   │   ├── domain/           JPA model and repositories
-│   │   ├── security/         JWT sessions, Spring Security, OpenAPI
-│   │   └── service/          commerce rules, analytics, demo seed, images
-│   ├── src/main/resources/   Flyway schema, config, seed and local media
-│   └── src/test/             JUnit, Mockito and MySQL/MockMvc tests
-├── frontend/
-│   ├── storefront/          separate customer Vite application
-│   ├── admin/               separate OMS Vite application
-│   └── shared/              design tokens, components, Axios and auth
-├── scripts/                  start/stop/test and asset helpers
-├── tests/                    Playwright browser workflows and responsive checks
-├── docs/                     architecture, ERD, API, workflow and test reference
-├── docker-compose.yml
-├── .env.example
+Novara/
+├── 01-Source-Code/Novara/     Application, services, configuration, scripts, and tests
+├── 02-Documentation/        Project report and screenshots
+├── 03-Database/             Submission database reference files
+├── 04-Presentation/         Editable PowerPoint presentation
+├── 05-Demonstration/         Demonstration materials, when supplied
 └── README.md
 ```
 
-## Boundaries
+Runtime migrations are maintained in each backend service’s `src/main/resources/db/migration` directory. Files in `03-Database` are submission references; the service migrations are authoritative.
 
-This is a working local demonstration, not an externally deployed retail service. Payments and carriers are simulated; no real charge, delivery, email, newsletter send, or return is performed. Newsletter subscriptions are persisted. There is no tax engine, multi-currency, password-reset email, reservation expiry, real carrier integration, or returns portal. Authentication uses per-tab session storage for tokens; a production deployment should consider an HttpOnly cookie/BFF design, rate limiting, MFA for staff, HTTPS, email verification, backups and operational monitoring. These are deployment hardening concerns, not hidden demo functionality.
+- [Project report](02-Documentation/NOVARA%20PROJECT%20REPORT.docx)
+- [PowerPoint presentation](04-Presentation/Novara_Presentation.pptx)
+- [Feature inventory](01-Source-Code/Novara/docs/FEATURES.md)
+- [Architecture](01-Source-Code/Novara/docs/ARCHITECTURE.md)
+- [API guide](01-Source-Code/Novara/docs/API.md)
+- [PayPal verification scope](01-Source-Code/Novara/docs/PAYPAL_VERIFICATION.md)
 
-Images are served locally, including uploaded images. Photographs and sample branded products must be licensed/verified or replaced before commercial publication; see [docs/ASSETS.md](docs/ASSETS.md). Native uploads live in `backend/uploads`; Docker uploads use the `uploads` volume, so copy those files explicitly when switching runtime modes.
+## Implementation scope
 
-More detail: [architecture](docs/SYSTEM_ARCHITECTURE.md), [database](docs/DATABASE_DESIGN.md), [API](docs/API_DOCUMENTATION.md), [workflows](docs/BUSINESS_WORKFLOWS.md), [design](docs/DESIGN.md).
+PayPal Checkout and Gmail OAuth are external integrations that require local configuration. Carrier events are simulated. AI responses are advisory and depend on the configured provider. The public repository excludes local credentials, OAuth tokens, private runtime files, generated build outputs, and dependency directories; `.env.example` provides configuration placeholders.

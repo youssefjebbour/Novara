@@ -1,0 +1,82 @@
+[
+  {
+    "Name": "novara-ms-admin",
+    "Service": "admin",
+    "Image": "novara-ms-admin",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": "127.0.0.1:15175->80/tcp"
+  },
+  {
+    "Name": "novara-ms-gateway",
+    "Service": "gateway",
+    "Image": "novara-ms-gateway",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": "127.0.0.1:18080->8080/tcp"
+  },
+  {
+    "Name": "novara-ms-mysql",
+    "Service": "mysql",
+    "Image": "mysql:8.4",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": "3306/tcp, 33060/tcp"
+  },
+  {
+    "Name": "novara-ms-nacos",
+    "Service": "nacos",
+    "Image": "nacos/nacos-server:v2.5.1",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": "127.0.0.1:18848->8848/tcp"
+  },
+  {
+    "Name": "novara-ms-order",
+    "Service": "order",
+    "Image": "novara-ms-order",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": ""
+  },
+  {
+    "Name": "novara-ms-product-1",
+    "Service": "product-1",
+    "Image": "novara-ms-product-1",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": ""
+  },
+  {
+    "Name": "novara-ms-product-2",
+    "Service": "product-2",
+    "Image": "novara-ms-product-2",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": ""
+  },
+  {
+    "Name": "novara-ms-redis",
+    "Service": "redis",
+    "Image": "redis:7.4-alpine",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": "6379/tcp"
+  },
+  {
+    "Name": "novara-ms-storefront",
+    "Service": "storefront",
+    "Image": "novara-ms-storefront",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": "127.0.0.1:15174->80/tcp"
+  },
+  {
+    "Name": "novara-ms-user",
+    "Service": "user",
+    "Image": "novara-ms-user",
+    "State": "running",
+    "Health": "healthy",
+    "Ports": ""
+  }
+]

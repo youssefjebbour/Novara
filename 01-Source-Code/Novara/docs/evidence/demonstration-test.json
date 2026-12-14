@@ -1,0 +1,123 @@
+[
+  {
+    "check": "Nacos registration",
+    "services": [
+      "novara-user",
+      "novara-order",
+      "novara-product",
+      "novara-gateway"
+    ]
+  },
+  {
+    "check": "Actual Gateway load balancing",
+    "productInstances": [
+      "c6273b6b2482:8083",
+      "b52237baa13d:8084",
+      "c6273b6b2482:8083",
+      "b52237baa13d:8084",
+      "c6273b6b2482:8083",
+      "b52237baa13d:8084",
+      "c6273b6b2482:8083",
+      "b52237baa13d:8084"
+    ]
+  },
+  {
+    "check": "JWT and routing protection",
+    "anonymousAdmin": 401,
+    "customerAdmin": 403,
+    "internalViaGateway": 404
+  },
+  {
+    "check": "Distributed checkout and idempotent retry",
+    "orderId": 78,
+    "number": "NV-20261127-42785CFA",
+    "customer": "Jamie Chen",
+    "items": [
+      {
+        "productId": 10,
+        "name": "USB-C Power Adapter",
+        "sku": "NV-ACC-CHG",
+        "image": "/media/catalog/nv-acc-chg-0.webp",
+        "quantity": 1,
+        "unitPrice": 29.0,
+        "total": 29.0
+      }
+    ],
+    "total": 38.95,
+    "payment": "PAID",
+    "correlation": "novara-demo-dd9444e5e449445bae4e5969433f3fdf"
+  },
+  {
+    "check": "Correlated real OpenFeign calls",
+    "lines": [
+      "2026-11-27T13:26:09.001Z  INFO [correlation=novara-demo-dd9444e5e449445bae4e5969433f3fdf] 1 --- [novara-order] [nio-8085-exec-2] c.n.remote.FeignConfig$$SpringCGLIB$$0   : FEIGN POST /internal/identity/verify",
+      "2026-11-27T13:26:09.030Z  INFO [correlation=novara-demo-dd9444e5e449445bae4e5969433f3fdf] 1 --- [novara-order] [nio-8085-exec-2] c.n.remote.FeignConfig$$SpringCGLIB$$0   : FEIGN GET /internal/users/4",
+      "2026-11-27T13:26:09.039Z  INFO [correlation=novara-demo-dd9444e5e449445bae4e5969433f3fdf] 1 --- [novara-order] [nio-8085-exec-2] c.n.remote.FeignConfig$$SpringCGLIB$$0   : FEIGN POST /internal/products/reservations/4b6fef0a-c5db-4163-b3f3-a943e0cd254b",
+      "2026-11-27T13:26:09.088Z  INFO [correlation=novara-demo-dd9444e5e449445bae4e5969433f3fdf] 1 --- [novara-order] [nio-8085-exec-2] c.n.remote.FeignConfig$$SpringCGLIB$$0   : FEIGN GET /internal/users/4",
+      "2026-11-27T13:26:09.124Z  INFO [correlation=novara-demo-dd9444e5e449445bae4e5969433f3fdf] 1 --- [novara-order] [nio-8085-exec-2] c.n.remote.FeignConfig$$SpringCGLIB$$0   : FEIGN POST /internal/products/reservations/4b6fef0a-c5db-4163-b3f3-a943e0cd254b/finalize"
+    ]
+  },
+  {
+    "check": "Redis miss, hit, TTL and create/update/delete invalidation",
+    "before": {
+      "keyspace_hits": 136,
+      "keyspace_misses": 22
+    },
+    "after": {
+      "keyspace_hits": 137,
+      "keyspace_misses": 23
+    },
+    "ttlSeconds": 300
+  },
+  {
+    "check": "Dynamic configuration without restart",
+    "responses": [
+      {
+        "instance": "b52237baa13d",
+        "message": "NOVARA live configuration 8ca382ed"
+      },
+      {
+        "instance": "c6273b6b2482",
+        "message": "NOVARA live configuration 8ca382ed"
+      },
+      {
+        "instance": "b52237baa13d",
+        "message": "NOVARA live configuration 8ca382ed"
+      },
+      {
+        "instance": "c6273b6b2482",
+        "message": "NOVARA live configuration 8ca382ed"
+      }
+    ]
+  },
+  {
+    "check": "Provider outage and Sentinel open circuit",
+    "responses": [
+      {
+        "products": [],
+        "degraded": true,
+        "reason": "PROVIDER_UNAVAILABLE"
+      },
+      {
+        "products": [],
+        "degraded": true,
+        "reason": "PROVIDER_UNAVAILABLE"
+      },
+      {
+        "products": [],
+        "degraded": true,
+        "reason": "PROVIDER_UNAVAILABLE"
+      },
+      {
+        "degraded": true,
+        "products": [],
+        "reason": "SENTINEL_BLOCKED",
+        "protection": "CIRCUIT_OPEN"
+      }
+    ]
+  },
+  {
+    "check": "Sentinel recovered",
+    "reason": "LIVE_PROVIDER"
+  }
+]

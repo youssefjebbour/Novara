@@ -1,0 +1,68 @@
+server:
+  port: ${API_PORT:8082}
+spring:
+  application:
+    name: novara-user
+  config:
+    import: optional:nacos:novara-user.yml?group=DEFAULT_GROUP
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:nacos:8848}
+      discovery:
+        namespace: novara-ms
+        enabled: ${NACOS_ENABLED:true}
+      config:
+        namespace: novara-ms
+        refresh-enabled: true
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 2000
+            readTimeout: 5000
+    sentinel:
+      eager: true
+  datasource:
+    url: ${DB_URL:jdbc:mysql://mysql:3306/novara_user?serverTimezone=UTC}
+    username: ${DB_USER:novara_user}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 12
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+app:
+  jwt-secret: ${JWT_SECRET:unused-by-non-issuer}
+  internal-token: ${INTERNAL_TOKEN}
+  cors-origins: ${CORS_ORIGINS:http://localhost:15174,http://localhost:15175,http://127.0.0.1:15174,http://127.0.0.1:15175}
+  seed: ${DEMO_SEED:false}
+  demo-password: ${DEMO_PASSWORD:}
+  upload-dir: ${UPLOAD_DIR:uploads}
+demo:
+  message: Welcome to NOVARA
+  catalog-qps: 100
+logging:
+  pattern:
+    level: "%5p [correlation=%X{correlationId:-none}]"

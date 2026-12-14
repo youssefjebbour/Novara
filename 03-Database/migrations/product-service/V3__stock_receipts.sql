@@ -1,0 +1,5 @@
+CREATE TABLE stock_receipts (
+ id VARCHAR(100) PRIMARY KEY,
+ request_hash CHAR(64) NOT NULL,
+ created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+);

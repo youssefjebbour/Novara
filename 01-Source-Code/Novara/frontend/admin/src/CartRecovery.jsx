@@ -1,0 +1,5 @@
+import React from 'react';
+import {useApi} from '../../shared/hooks';
+import {money,dateTime,label} from '../../shared/api';
+import {DataState,Empty,PageHeader} from '../../shared/UI';
+export default function CartRecovery(){const query=useApi('/admin/cart-recovery');return <div className="commerce-page"><PageHeader title="Abandoned cart recovery" description="Persisted customer carts become abandoned after 60 minutes of inactivity."><button onClick={query.reload}>Refresh</button></PageHeader><DataState query={query}>{d=><><section className="panel commerce-panel"><p>{d.metrics.carts} saved carts · Potential value {money(d.metrics.potentialValue)} · Recovered revenue {money(d.metrics.recoveredRevenue)}</p></section>{d.carts.length?d.carts.map(c=><article className="panel commerce-panel" key={c.customer_id}><strong>Customer #{c.customer_id} · {money(c.value)}</strong><p>{label(c.status)} · Last activity {dateTime(c.updated_at)}</p><p>{JSON.parse(c.items_json).map(i=>`Product #${i.productId} × ${i.quantity}`).join(', ')}</p></article>):<Empty title="No saved carts" text="Customer carts will appear after items are saved."/>}</>}</DataState></div>}

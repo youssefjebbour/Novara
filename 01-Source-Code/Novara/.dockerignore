@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.runtime
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+**/__pycache__
+**/target
+
+creds/
+**/creds/
+pypl.txt

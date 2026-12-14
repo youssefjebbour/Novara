@@ -1,0 +1,99 @@
+[
+  {
+    "check": "Nacos discovery and real load balancing",
+    "services": [
+      "novara-user",
+      "novara-order",
+      "novara-product",
+      "novara-gateway"
+    ],
+    "productInstances": [
+      "b52237baa13d:8084",
+      "c6273b6b2482:8083"
+    ]
+  },
+  {
+    "check": "Checkout aggregated response",
+    "order": "NV-20261127-4AF72181",
+    "customer": 4,
+    "payment": "PAID",
+    "total": 38.95,
+    "correlation": "bce14f2a-d896-4a89-8571-5529d786e291"
+  },
+  {
+    "check": "Eight concurrent checkouts for one unit",
+    "statuses": [
+      409,
+      409,
+      201,
+      409,
+      409,
+      409,
+      409,
+      409
+    ],
+    "remainingStock": 0
+  },
+  {
+    "check": "Redis cache",
+    "hitsBefore": 135,
+    "hitsAfter": 136,
+    "missesBefore": 15,
+    "missesAfter": 16,
+    "createUpdateDeleteInvalidationVerified": true
+  },
+  {
+    "check": "Nacos dynamic refresh without restart",
+    "responses": [
+      {
+        "instance": "c6273b6b2482",
+        "message": "Live refresh d097cee0"
+      },
+      {
+        "instance": "b52237baa13d",
+        "message": "Live refresh d097cee0"
+      },
+      {
+        "instance": "c6273b6b2482",
+        "message": "Live refresh d097cee0"
+      },
+      {
+        "instance": "b52237baa13d",
+        "message": "Live refresh d097cee0"
+      }
+    ]
+  },
+  {
+    "check": "Real provider timeout, Sentinel circuit and recovery",
+    "checkoutDuringOutage": 503,
+    "sentinel": [
+      {
+        "products": [],
+        "degraded": true,
+        "reason": "PROVIDER_UNAVAILABLE"
+      },
+      {
+        "products": [],
+        "degraded": true,
+        "reason": "PROVIDER_UNAVAILABLE"
+      },
+      {
+        "products": [],
+        "degraded": true,
+        "reason": "PROVIDER_UNAVAILABLE"
+      },
+      {
+        "degraded": true,
+        "products": [],
+        "reason": "SENTINEL_BLOCKED",
+        "protection": "CIRCUIT_OPEN"
+      }
+    ],
+    "recovered": "LIVE_PROVIDER",
+    "order": "NV-20261127-57EE40DD"
+  },
+  {
+    "check": "Durable reserved operation recovered by scheduler",
+    "reservation": "76385d5d-5163-4361-9052-e82465ded62b"
+  }
+]

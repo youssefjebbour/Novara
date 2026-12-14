@@ -1,0 +1,25 @@
+[
+  {
+    "check": "SIGKILL during real checkout; lease expiry and automatic recovery",
+    "order": "NV-20261127-48A6F537",
+    "remainingStock": 2,
+    "ordersCreated": 1
+  },
+  {
+    "check": "Shared upload before and after both provider restarts",
+    "path": "/media/uploads/25f15f27-caec-4b1f-992f-4769ea8e9894.png",
+    "sha256": "cbaaf8cc9a109e13812b6c8e08111a2445ac39a43508e7664925e2d401631fdf",
+    "ports": [
+      8083,
+      8084
+    ]
+  },
+  {
+    "check": "MySQL restart preserves all owned schemas and application access",
+    "counts": {
+      "novara_user": "17",
+      "novara_product": "39",
+      "novara_order": "53"
+    }
+  }
+]

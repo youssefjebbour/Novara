@@ -1,0 +1,38 @@
+.ai-table-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+}
+.ai-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: inherit;
+}
+.ai-table-scroll th,
+.ai-table-scroll td {
+  padding: 10px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: normal;
+  min-width: 100px;
+}
+.ai-table-scroll th {
+  text-align: left;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  background: #f5f6fa;
+}
+.ai-table-scroll tbody tr:last-child td {
+  border-bottom: 0;
+}
+.commerce-answer,
+.ai-answer,
+.ai-commerce-message {
+  min-width: 0;
+}

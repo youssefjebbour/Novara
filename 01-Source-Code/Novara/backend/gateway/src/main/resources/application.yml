@@ -1,0 +1,24 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: novara-gateway
+  config:
+    import: optional:nacos:novara-gateway.yml?group=DEFAULT_GROUP
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 2000
+    nacos:
+      discovery:
+        namespace: novara-ms
+      config:
+        namespace: novara-ms
+      server-addr: ${NACOS_SERVER_ADDR:nacos:8848}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

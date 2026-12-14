@@ -1,0 +1,1 @@
+CREATE TABLE audit_logs(id BIGINT AUTO_INCREMENT PRIMARY KEY,actor_id BIGINT,actor_role VARCHAR(40),action VARCHAR(12) NOT NULL,entity_path VARCHAR(255) NOT NULL,result_status INT NOT NULL,correlation_id VARCHAR(100),created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),INDEX idx_audit_time(created_at));

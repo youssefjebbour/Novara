@@ -1,0 +1,61 @@
+.commerce-page {
+  min-width: 0;
+}
+.commerce-answer {
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.commerce-answer pre {
+  white-space: pre-wrap;
+}
+.ai-commerce-message {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+.commerce-panel {
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.commerce-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.commerce-page .form-actions {
+  flex-wrap: wrap;
+}
+.commerce-page textarea {
+  width: 100%;
+  min-height: 96px;
+}
+.commerce-page fieldset {
+  border: 1px solid var(--border, #e5e7eb);
+  padding: 16px;
+}
+.commerce-page fieldset label {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.commerce-page fieldset input {
+  width: 90px;
+  flex: none;
+}
+.commerce-page .panel + .panel {
+  margin-top: 20px;
+}
+.commerce-page details {
+  margin: 16px 0;
+}
+@media (max-width: 600px) {
+  .commerce-panel {
+    padding: 16px;
+  }
+  .commerce-row {
+    gap: 10px;
+  }
+}

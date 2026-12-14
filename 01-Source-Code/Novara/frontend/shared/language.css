@@ -1,0 +1,59 @@
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: inherit;
+}
+.language-switcher select {
+  width: auto;
+  max-width: 126px;
+  min-height: 36px;
+  padding: 6px 8px;
+  background-color: transparent;
+  color: inherit;
+  border: 1px solid var(--line, #dfe2e9);
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.language-switcher option { color: #222448; background: white; }
+.admin-header > .language-switcher { margin-inline-start: auto; margin-inline-end: 20px; }
+.admin-header > .language-switcher select { border-color: #5c5f80; }
+.admin-header .admin-account { margin-inline-start: 0; }
+.auth-language { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+html[lang='ar'] body { font-family: Tahoma, Arial, sans-serif; letter-spacing: 0; }
+html[lang='zh'] body { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; }
+html[dir='rtl'] .brand { direction: ltr; }
+html[dir='rtl'] :is(input[type='email'],input[type='url'],input[type='tel'],input[type='number'],input[type='date'],input[type='datetime-local']) { direction: ltr; text-align: start; }
+html[dir='rtl'] :is(th,.field label,.admin-account > button > span:nth-child(2)) { text-align: start; }
+html[dir='rtl'] .admin-sidebar { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--line); }
+html[dir='rtl'] .admin-main { margin-left: 0; margin-right: 220px; }
+html[dir='rtl'] .admin-account { margin-left: 28px; margin-right: 0; }
+html[dir='rtl'] .account-dropdown { right: auto; left: 0; }
+html[dir='rtl'] :is(.admin-search,.store-search) > svg { margin-left: 0; margin-right: 12px; }
+html[dir='rtl'] :is(.header-actions,.store-nav .nav-last,.sidebar-section > a > svg:last-child) { margin-left: 0; margin-right: auto; }
+html[dir='rtl'] .checkout-item .price { text-align: end; }
+html[dir='rtl'] :is(.lucide-arrow-right,.lucide-arrow-left,.lucide-chevron-right,.lucide-chevron-left) { transform: scaleX(-1); }
+@media (min-width: 1600px) { html[dir='rtl'] .admin-main { margin-right: 235px; } }
+@media (max-width: 1200px) { html[dir='rtl'] .admin-main { margin-right: 200px; } }
+@media (max-width: 1000px) {
+  html[dir='rtl'] .admin-main { margin-right: 0; }
+  html[dir='rtl'] .admin-sidebar { transform: translateX(100%); }
+  html[dir='rtl'] .admin-sidebar.open { transform: translateX(0); }
+}
+@media (max-width: 768px) {
+  .admin-header > .language-switcher { margin-inline-end: 12px; }
+  .admin-header > .language-switcher > svg { display: none; }
+  .admin-header .language-switcher select { max-width: 102px; }
+  .header-actions { gap: 14px; }
+  .header-actions .language-switcher { gap: 3px; }
+  .header-actions .language-switcher > svg { display: none; }
+  .header-actions .language-switcher select { max-width: 98px; }
+  html[dir='rtl'] .admin-account { margin-left: 14px; }
+}
+@media (max-width: 420px) {
+  .store-header-inner { column-gap: 12px; }
+  .header-actions { gap: 9px; }
+  .admin-header .admin-brand { padding-inline: 10px; }
+}

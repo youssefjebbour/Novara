@@ -1,0 +1,29 @@
+services:
+  user:
+    build:
+      context: ./backend/user-service
+      dockerfile: Dockerfile.local
+  product-1:
+    build:
+      context: ./backend/product-service
+      dockerfile: Dockerfile.local
+  product-2:
+    build:
+      context: ./backend/product-service
+      dockerfile: Dockerfile.local
+  order:
+    build:
+      context: ./backend/order-service
+      dockerfile: Dockerfile.local
+  gateway:
+    build:
+      context: ./backend/gateway
+      dockerfile: Dockerfile.local
+  analytics:
+    build:
+      context: ./backend/analytics-service
+      dockerfile: Dockerfile.local
+  assistant:
+    build:
+      context: ./backend/assistant-service
+      dockerfile: Dockerfile.local

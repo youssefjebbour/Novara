@@ -1,0 +1,29 @@
+{
+  "sourceGitStatus": "clean",
+  "containers": [
+    {
+      "name": "novara-db-1",
+      "running": true,
+      "startedAt": "2026-11-27T10:36:25.5657811Z",
+      "health": "healthy"
+    },
+    {
+      "name": "novara-backend-1",
+      "running": true,
+      "startedAt": "2026-11-27T10:36:25.4731964Z",
+      "health": "healthy"
+    },
+    {
+      "name": "novara-storefront-1",
+      "running": true,
+      "startedAt": "2026-11-27T10:36:25.5169106Z",
+      "health": "not configured"
+    },
+    {
+      "name": "novara-admin-1",
+      "running": true,
+      "startedAt": "2026-11-27T10:36:25.5143563Z",
+      "health": "not configured"
+    }
+  ]
+}

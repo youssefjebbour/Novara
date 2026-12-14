@@ -1,0 +1,2 @@
+CREATE TABLE reservations (id VARCHAR(80) PRIMARY KEY, request_hash VARCHAR(64) NOT NULL, state VARCHAR(20) NOT NULL, items_json JSON NOT NULL, actor_id BIGINT, actor_name VARCHAR(100), created_at DATETIME(6) NOT NULL, updated_at DATETIME(6) NOT NULL);
+CREATE TABLE reservation_items (reservation_id VARCHAR(80) NOT NULL, product_id BIGINT NOT NULL, quantity INT NOT NULL, PRIMARY KEY(reservation_id,product_id), FOREIGN KEY(reservation_id) REFERENCES reservations(id), FOREIGN KEY(product_id) REFERENCES products(id), CHECK(quantity>0));

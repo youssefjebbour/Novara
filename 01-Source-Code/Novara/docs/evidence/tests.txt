@@ -1,0 +1,68 @@
+Verified on 2026-11-27 (Asia/Shanghai). Source checkpoint: 4d5adba.
+Maven: 18 tests, zero failures, errors or skips. All six reactor entries succeeded.
+
+Distributed API suite
+test_01_discovery_routes_instances_and_isolation (api_integration.DistributedCommerceTest.test_01_discovery_routes_instances_and_isolation) ... ok
+test_02_auth_roles_ownership_and_rotation (api_integration.DistributedCommerceTest.test_02_auth_roles_ownership_and_rotation) ... ok
+test_03_checkout_idempotency_and_price_authority (api_integration.DistributedCommerceTest.test_03_checkout_idempotency_and_price_authority) ... ok
+test_04_concurrent_last_unit_never_oversells (api_integration.DistributedCommerceTest.test_04_concurrent_last_unit_never_oversells) ... ok
+test_05_reservation_release_idempotence_and_tombstones (api_integration.DistributedCommerceTest.test_05_reservation_release_idempotence_and_tombstones) ... ok
+test_06_decline_retry_cancel_and_exact_restoration (api_integration.DistributedCommerceTest.test_06_decline_retry_cancel_and_exact_restoration) ... ok
+test_07_cod_fulfillment_and_staff_boundaries (api_integration.DistributedCommerceTest.test_07_cod_fulfillment_and_staff_boundaries) ... ok
+test_08_atomic_multiline_failure_restores_every_item (api_integration.DistributedCommerceTest.test_08_atomic_multiline_failure_restores_every_item) ... ok
+test_09_redis_shared_hit_and_invalidation (api_integration.DistributedCommerceTest.test_09_redis_shared_hit_and_invalidation) ... ok
+test_10_dynamic_configuration_refresh (api_integration.DistributedCommerceTest.test_10_dynamic_configuration_refresh) ... ok
+test_11_provider_outage_sentinel_and_checkout_recovery (api_integration.DistributedCommerceTest.test_11_provider_outage_sentinel_and_checkout_recovery) ... ok
+test_12_recover_reserved_operation_after_interruption (api_integration.DistributedCommerceTest.test_12_recover_reserved_operation_after_interruption) ... ok
+test_13_compensation_recovers_and_never_double_releases (api_integration.DistributedCommerceTest.test_13_compensation_recovers_and_never_double_releases) ... ok
+test_14_remote_aggregates_and_contracts (api_integration.DistributedCommerceTest.test_14_remote_aggregates_and_contracts) ... ok
+test_15_live_role_change_deactivation_and_session_management (api_integration.DistributedCommerceTest.test_15_live_role_change_deactivation_and_session_management) ... ok
+test_16_schema_credentials_cannot_cross_service_boundaries (api_integration.DistributedCommerceTest.test_16_schema_credentials_cannot_cross_service_boundaries) ... ok
+test_17_idempotency_key_is_customer_scoped (api_integration.DistributedCommerceTest.test_17_idempotency_key_is_customer_scoped) ... ok
+test_18_concurrent_same_key_produces_one_order (api_integration.DistributedCommerceTest.test_18_concurrent_same_key_produces_one_order) ... ok
+test_19_cancellation_timeout_recovers_without_double_release (api_integration.DistributedCommerceTest.test_19_cancellation_timeout_recovers_without_double_release) ... ok
+test_20_payment_retry_timeout_never_reports_false_payment (api_integration.DistributedCommerceTest.test_20_payment_retry_timeout_never_reports_false_payment) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 76.875s
+
+OK
+
+
+Actual process/storage suite
+test_01_process_crash_during_real_checkout_recovers (runtime_recovery.RuntimeRecoveryTest.test_01_process_crash_during_real_checkout_recovers) ... ok
+test_02_shared_upload_survives_both_provider_restarts (runtime_recovery.RuntimeRecoveryTest.test_02_shared_upload_survives_both_provider_restarts) ... ok
+test_03_mysql_restart_preserves_owned_records (runtime_recovery.RuntimeRecoveryTest.test_03_mysql_restart_preserves_owned_records) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 101.580s
+
+OK
+
+
+Full preserved browser suite
+
+Running 7 tests using 1 worker
+
+(node:15248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\proxy.spec.js:12:3 › OMS proxies API, images and sign-in (3.7s)
+  ok 2 [chromium] › tests\proxy.spec.js:12:3 › storefront proxies API, images and sign-in (1.7s)
+  ok 3 [chromium] › tests\workflows.spec.js:34:1 › customer purchases, staff fulfills, customer sees delivery (5.4s)
+  ok 4 [chromium] › tests\workflows.spec.js:85:1 › declined checkout can be retried and cancellation restores stock (2.9s)
+  ok 5 [chromium] › tests\workflows.spec.js:110:1 › manager creates product, uploads an image and adjusts stock (5.3s)
+  ok 6 [chromium] › tests\workflows.spec.js:152:1 › catalog search, filtering, sorting, quantity and newsletter work (1.6s)
+  ok 7 [chromium] › tests\workflows.spec.js:170:1 › all pages render at desktop, tablet and mobile without overflow or failed images (1.5m)
+
+  7 passed (1.9m)
+
+
+Additional lost-response browser test
+
+Running 1 test using 1 worker
+
+(node:16824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\workflows.spec.js:170:1 › lost checkout response reconciles after reload without creating another order (7.6s)
+
+  1 passed (9.4s)
